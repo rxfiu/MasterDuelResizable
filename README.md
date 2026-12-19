@@ -3,6 +3,8 @@
 Unofficial BepInEx plugin for *Yu-Gi-Oh! Master Duel* (Steam, Windows) that makes the
 game window freely resizable and keeps it that way.
 
+![Master Duel Resizable Window — Tall, Ultrawide, and 4:3 showcase](docs/images/cover.jpg)
+
 > **WARNING — ban risk.** This is an unofficial mod for an online game. Modding Master
 > Duel can violate Konami's terms and **can get your account banned**, even though this
 > plugin only changes window behaviour. Use it at your own risk, on an account you are
@@ -32,6 +34,16 @@ game window freely resizable and keeps it that way.
 No game files are modified by this plugin: it patches game methods in memory at runtime
 through Harmony (BepInEx IL2CPP), exactly like any other BepInEx plugin. Uninstalling it
 leaves the game untouched.
+
+## Screenshots
+
+| Tall window (0.85:1) | Classic 4:3 |
+| :---: | :---: |
+| ![Tall window 0.85:1](docs/images/tall.jpg) | ![Classic 4:3 window](docs/images/4x3.jpg) |
+
+**Ultrawide (21:9+):**
+
+![Ultrawide 21:9+ window](docs/images/ultrawide.jpg)
 
 ## Requirements
 
