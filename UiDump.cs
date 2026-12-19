@@ -5,7 +5,7 @@ using System.Text;
 using Il2CppInterop.Runtime;
 using UnityEngine;
 
-namespace MDWindowFix;
+namespace MasterDuelResizable;
 
 /// F11: write every visible UI element (RectTransform tree) to BepInEx\ui_dump.txt,
 /// so specific panels can be located by name and re-anchored.

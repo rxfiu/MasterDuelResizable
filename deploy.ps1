@@ -1,4 +1,4 @@
-# Deploy MDWindowFix.dll into the game.
+# Deploy MasterDuelResizable.dll into the game.
 #   game closed  -> install now
 #   game running -> start ONE hidden watcher that installs the latest build as soon as the game exits
 # Log: deploy.log next to this script.
@@ -6,8 +6,8 @@ param([switch]$Watch, [string]$GameDir = $env:MD_GAME_DIR)
 
 if (-not $GameDir) { $GameDir = 'C:\Program Files (x86)\Steam\steamapps\common\Yu-Gi-Oh!  Master Duel' }
 
-$src = Join-Path $PSScriptRoot 'bin\Release\net6.0\MDWindowFix.dll'
-$dst = Join-Path $GameDir 'BepInEx\plugins\MDWindowFix.dll'
+$src = Join-Path $PSScriptRoot 'bin\Release\net6.0\MasterDuelResizable.dll'
+$dst = Join-Path $GameDir 'BepInEx\plugins\MasterDuelResizable.dll'
 $log = Join-Path $PSScriptRoot 'deploy.log'
 
 function Log($m) { ('{0:yyyy-MM-dd HH:mm:ss} {1}' -f (Get-Date), $m) | Out-File $log -Append -Encoding utf8 }

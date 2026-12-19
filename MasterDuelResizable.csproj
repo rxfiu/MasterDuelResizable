@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
-    <AssemblyName>MDWindowFix</AssemblyName>
-    <RootNamespace>MDWindowFix</RootNamespace>
+    <AssemblyName>MasterDuelResizable</AssemblyName>
+    <RootNamespace>MasterDuelResizable</RootNamespace>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

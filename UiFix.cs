@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MDWindowFix;
+namespace MasterDuelResizable;
 
 /// Duel UI tweaks, re-applied every frame:
 ///   - Card info panel (CardInfo/Root/Window): always the tall layout, extended downward as far as it can go

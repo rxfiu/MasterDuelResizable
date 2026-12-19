@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace MDWindowFix;
+namespace MasterDuelResizable;
 
 /// Alt+Enter: Unity goes fullscreen at the window's current resolution (letterboxed / stretched).
 /// When the game enters fullscreen, switch it to the monitor's native resolution; when it comes back

@@ -10,7 +10,7 @@ using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
 using HarmonyLib;
 
-namespace MDWindowFix;
+namespace MasterDuelResizable;
 
 /// <summary>
 /// Makes Yu-Gi-Oh! Master Duel's window freely resizable, without touching game files.
@@ -21,8 +21,8 @@ namespace MDWindowFix;
 [BepInPlugin(Guid, Name, Version)]
 public class Plugin : BasePlugin
 {
-    public const string Guid    = "rxfiu.mdwindowfix";
-    public const string Name    = "MD Window Fix";
+    public const string Guid    = "rxfiu.masterduelresizable";
+    public const string Name    = "Master Duel Resizable Window";
     public const string Version = "1.0.0";
 
     internal static ManualLogSource L;

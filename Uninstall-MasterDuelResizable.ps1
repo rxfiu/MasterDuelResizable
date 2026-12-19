@@ -1,6 +1,6 @@
-# Uninstall MD Window Fix (plugin only).
-# Deletes BepInEx\plugins\MDWindowFix.dll from the game folder.
-# With -RemoveConfig it also deletes BepInEx\config\rxfiu.mdwindowfix.cfg.
+# Uninstall Master Duel Resizable Window (plugin only).
+# Deletes BepInEx\plugins\MasterDuelResizable.dll from the game folder.
+# With -RemoveConfig it also deletes BepInEx\config\rxfiu.masterduelresizable.cfg.
 # It does NOT remove BepInEx itself or any game file.
 param(
     [string]$GameDir = $env:MD_GAME_DIR,
@@ -16,7 +16,7 @@ if (Get-Process masterduel -ErrorAction SilentlyContinue) {
     exit 1
 }
 
-$dll = Join-Path $GameDir 'BepInEx\plugins\MDWindowFix.dll'
+$dll = Join-Path $GameDir 'BepInEx\plugins\MasterDuelResizable.dll'
 if (Test-Path $dll) {
     Remove-Item $dll -Force
     Write-Host "Removed $dll"
@@ -25,11 +25,11 @@ if (Test-Path $dll) {
 }
 
 if ($RemoveConfig) {
-    $cfg = Join-Path $GameDir 'BepInEx\config\rxfiu.mdwindowfix.cfg'
+    $cfg = Join-Path $GameDir 'BepInEx\config\rxfiu.masterduelresizable.cfg'
     if (Test-Path $cfg) {
         Remove-Item $cfg -Force
         Write-Host "Removed $cfg"
     }
 }
 
-Write-Host 'MD Window Fix uninstalled. Restart the game normally.'
+Write-Host 'Master Duel Resizable Window uninstalled. Restart the game normally.'

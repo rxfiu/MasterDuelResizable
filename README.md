@@ -1,4 +1,4 @@
-# MD Window Fix
+# Master Duel Resizable Window
 
 Unofficial BepInEx plugin for *Yu-Gi-Oh! Master Duel* (Steam, Windows) that makes the
 game window freely resizable and keeps it that way.
@@ -56,27 +56,27 @@ Tested with:
 2. Open the game folder, e.g.
    `C:\Program Files (x86)\Steam\steamapps\common\Yu-Gi-Oh!  Master Duel\`
 3. Copy the `BepInEx` folder from this zip **over** the game folder (merge).
-   Alternatively copy only `BepInEx\plugins\MDWindowFix.dll` into the game's
+   Alternatively copy only `BepInEx\plugins\MasterDuelResizable.dll` into the game's
    `BepInEx\plugins\` folder.
 4. Start the game through Steam as usual. On first launch the plugin creates
-   `BepInEx\config\rxfiu.mdwindowfix.cfg`.
+   `BepInEx\config\rxfiu.masterduelresizable.cfg`.
 5. Drag the window border or maximize it. Check `BepInEx\LogOutput.log` for
-   `MD Window Fix 1.0.0 loaded` and `Resolution watchdog disabled` if in doubt.
+   `Master Duel Resizable Window 1.0.0 loaded` and `Resolution watchdog disabled` if in doubt.
 
 ## Uninstall
 
 1. Close Master Duel.
-2. Delete `BepInEx\plugins\MDWindowFix.dll`.
-3. Optional: delete `BepInEx\config\rxfiu.mdwindowfix.cfg` to reset settings.
+2. Delete `BepInEx\plugins\MasterDuelResizable.dll`.
+3. Optional: delete `BepInEx\config\rxfiu.masterduelresizable.cfg` to reset settings.
    (Forgetting this is harmless; a leftover config does nothing without the DLL.)
 
 Or run the included script (game must be closed; it only deletes the plugin DLL, and
 the config only with `-RemoveConfig`):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\Uninstall-MDWindowFix.ps1
+powershell -ExecutionPolicy Bypass -File .\Uninstall-MasterDuelResizable.ps1
 # different install location:
-powershell -ExecutionPolicy Bypass -File .\Uninstall-MDWindowFix.ps1 -GameDir "D:\SteamLibrary\steamapps\common\Yu-Gi-Oh!  Master Duel"
+powershell -ExecutionPolicy Bypass -File .\Uninstall-MasterDuelResizable.ps1 -GameDir "D:\SteamLibrary\steamapps\common\Yu-Gi-Oh!  Master Duel"
 ```
 
 Uninstalling this plugin does **not** remove BepInEx itself (`winhttp.dll`, `BepInEx\core`, …).
@@ -84,7 +84,7 @@ Remove that separately only if you no longer use any BepInEx mods.
 
 ## Configuration
 
-`BepInEx\config\rxfiu.mdwindowfix.cfg`, sections:
+`BepInEx\config\rxfiu.masterduelresizable.cfg`, sections:
 
 - `[Window]` `DisableResolutionWatchdog`, `Resizable`, `KeepWindowSize`,
   `RememberWindow` (+ automatic `LastWindowRect`), `FullscreenNative`
@@ -124,7 +124,7 @@ dotnet build -c Release -p:GameDir="D:\SteamLibrary\steamapps\common\Yu-Gi-Oh!  
 # (the MD_GAME_DIR environment variable works too)
 ```
 
-The Release build produces a single `MDWindowFix.dll` (no PDB), ready to copy to
+The Release build produces a single `MasterDuelResizable.dll` (no PDB), ready to copy to
 `BepInEx\plugins\`.
 
 ## License

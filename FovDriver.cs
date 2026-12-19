@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using UnityEngine;
 
-namespace MDWindowFix;
+namespace MasterDuelResizable;
 
 /// <summary>
 /// Hor+ FOV correction for Master Duel.
