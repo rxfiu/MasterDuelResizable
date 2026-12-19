@@ -126,3 +126,7 @@ dotnet build -c Release -p:GameDir="D:\SteamLibrary\steamapps\common\Yu-Gi-Oh!  
 
 The Release build produces a single `MDWindowFix.dll` (no PDB), ready to copy to
 `BepInEx\plugins\`.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
