@@ -1,0 +1,22 @@
+# Build outputs
+bin/
+obj/
+
+# Release staging & archives
+release/
+
+# Local logs & backups
+deploy.log
+*.bak
+*.log
+
+# Local release draft notes
+RELEASE_NOTES-*-draft.md
+
+# IDE / OS
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
