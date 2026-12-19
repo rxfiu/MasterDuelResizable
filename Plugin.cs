@@ -457,6 +457,96 @@ internal static class Win
     [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")] private static extern IntPtr SetWindowLongPtr(IntPtr h, int i, IntPtr v);
     [DllImport("user32.dll")] private static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint f);
 
+    private const uint MONITOR_DEFAULTTONEAREST = 2;
+    private const int  ENUM_CURRENT_SETTINGS    = -1;
+    private const int  ENUM_REGISTRY_SETTINGS   = -2;
+
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct MONITORINFOEX
+    {
+        public int cbSize;
+        public RECT rcMonitor;
+        public RECT rcWork;
+        public uint dwFlags;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
+        public string szDevice;
+    }
+
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct DEVMODE
+    {
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
+        public string dmDeviceName;
+        public short dmSpecVersion;
+        public short dmDriverVersion;
+        public short dmSize;
+        public short dmDriverExtra;
+        public int dmFields;
+        public int dmPositionX;
+        public int dmPositionY;
+        public int dmDisplayOrientation;
+        public int dmDisplayFixedOutput;
+        public short dmColor;
+        public short dmDuplex;
+        public short dmYResolution;
+        public short dmTTOption;
+        public short dmCollate;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
+        public string dmFormName;
+        public short dmLogPixels;
+        public int dmBitsPerPel;
+        public int dmPelsWidth;
+        public int dmPelsHeight;
+        public int dmDisplayFlags;
+        public int dmDisplayFrequency;
+        public int dmICMMethod;
+        public int dmICMIntent;
+        public int dmMediaType;
+        public int dmDitherType;
+        public int dmReserved1;
+        public int dmReserved2;
+        public int dmPanningWidth;
+        public int dmPanningHeight;
+    }
+
+    [DllImport("user32.dll")] private static extern IntPtr MonitorFromWindow(IntPtr hwnd, uint flags);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode, EntryPoint = "GetMonitorInfoW")]
+    private static extern bool GetMonitorInfo(IntPtr hMonitor, ref MONITORINFOEX lpmi);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode, EntryPoint = "EnumDisplaySettingsW")]
+    private static extern bool EnumDisplaySettings(string deviceName, int modeNum, ref DEVMODE devMode);
+
+    /// True native desktop resolution (physical pixels) of the monitor the game window is on.
+    /// Uses ENUM_REGISTRY_SETTINGS so it still returns the monitor's desktop size even after
+    /// Unity switches into ExclusiveFullScreen at a smaller/non-native resolution.
+    public static (int w, int h) GetMonitorNativeSize()
+    {
+        try
+        {
+            if (_hwnd == IntPtr.Zero) _hwnd = FindGameWindow();
+            if (_hwnd == IntPtr.Zero) return (0, 0);
+
+            IntPtr hmon = MonitorFromWindow(_hwnd, MONITOR_DEFAULTTONEAREST);
+            if (hmon == IntPtr.Zero) return (0, 0);
+
+            var mi = new MONITORINFOEX { cbSize = Marshal.SizeOf<MONITORINFOEX>() };
+            if (!GetMonitorInfo(hmon, ref mi)) return (0, 0);
+
+            var dm = new DEVMODE { dmSize = (short)Marshal.SizeOf<DEVMODE>() };
+            if (EnumDisplaySettings(mi.szDevice, ENUM_REGISTRY_SETTINGS, ref dm) && dm.dmPelsWidth > 0 && dm.dmPelsHeight > 0)
+                return (dm.dmPelsWidth, dm.dmPelsHeight);
+
+            if (EnumDisplaySettings(mi.szDevice, ENUM_CURRENT_SETTINGS, ref dm) && dm.dmPelsWidth > 0 && dm.dmPelsHeight > 0)
+                return (dm.dmPelsWidth, dm.dmPelsHeight);
+
+            return (mi.rcMonitor.R - mi.rcMonitor.L, mi.rcMonitor.B - mi.rcMonitor.T);
+        }
+        catch (Exception e)
+        {
+            Plugin.L.LogWarning($"GetMonitorNativeSize: {e.Message}");
+            return (0, 0);
+        }
+    }
+
     private static readonly uint Pid = (uint)Environment.ProcessId;
     private static IntPtr _hwnd;
     private static EnumProc _cb; // keep delegate alive for the P/Invoke
@@ -557,6 +647,8 @@ internal static class Win
             GetWindowRect(_hwnd, out RECT r);
             if (Math.Abs(r.L - x) <= 4 && Math.Abs(r.T - y) <= 4 && Math.Abs(r.R - r.L - w) <= 4 && Math.Abs(r.B - r.T - h) <= 4) return;
             SetWindowPos(_hwnd, IntPtr.Zero, x, y, w, h, SWP_NOZORDER | SWP_NOACTIVATE | SWP_ASYNC);
+            _lastSeen = null;
+            _stable = 0;
             Plugin.L.LogDebug($"Fullscreen: window restored to {x},{y},{w},{h}");
         }
         catch (Exception e) { Plugin.L.LogWarning($"RestoreSaved: {e.Message}"); }
